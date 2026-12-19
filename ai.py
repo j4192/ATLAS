@@ -1,3 +1,4 @@
+import streamlit as st 
 import os
 import requests
 from dotenv import load_dotenv
@@ -6,6 +7,11 @@ load_dotenv()
 
 API_KEY = os.getenv("GROQ_API_KEY")
 
+if not API_KEY:
+    try:
+        API_KEY = st.secrets["GROQ_API_KEY"]
+    except (KeyError, FileNotFoundError):
+        API_KEY = None
 
 def atlas_ai(question, information=""):
 
